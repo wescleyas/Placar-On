@@ -1,0 +1,25 @@
+node_modules/
+server.log
+server.err
+demo.log
+demo.err
+.DS_Store
+
+# build do APK
+android/build/
+android/debug.keystore
+android/res/mipmap-*/
+
+# rascunhos locais
+public/_frame-test.html
+public-url.txt
+
+# IDE
+.idea/
+*.iml
+
+# cache local do servidor (arquivo de jogos, clipes, push)
+.cache/
+
+# pasta aninhada criada pelo Android Studio (repo pr�prio, n�o faz parte do app)
+placar/

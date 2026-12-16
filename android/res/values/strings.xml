@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Placar</string>
+    <string name="setup_title">Conectar ao seu Placar</string>
+    <string name="setup_hint">Endereço do servidor: IP da rede local ou endereço público</string>
+    <string name="setup_help">Cole o endereço que o computador mostrou. Em casa, o endereço da linha "celular na mesma rede". Fora de casa (4G ou outro Wi-Fi), o endereço https:// do servidor público. O botão de engrenagem na barra do app reabre esta tela quando precisar.</string>
+    <string name="setup_button">Conectar</string>
+    <string name="setup_paste">Colar</string>
+    <string name="setup_saved">Endereços salvos</string>
+    <string name="setup_paste_empty">Nada para colar. Copie o endereço no computador ou no navegador.</string>
+    <string name="setup_invalid">Endereço inválido. Exemplos: http://192.168.0.11:5173 ou https://placar.exemplo.com</string>
+    <string name="splash_wordmark">PLACAR.</string>
+    <string name="error_title">Não foi possível abrir o Placar</string>
+    <string name="error_help">Confira se o servidor está rodando e se o endereço está certo. No 4G, use o endereço público (fixo) — o IP da rede local só funciona em casa.</string>
+    <string name="error_offline">Sem resposta do servidor. Verifique a internet do celular ou o endereço informado.</string>
+    <string name="error_timeout">O servidor demorou demais para responder.</string>
+    <string name="error_http">O servidor respondeu com erro. Se estiver usando um túnel, ele pode estar desligado.</string>
+    <string name="error_ssl">O certificado deste endereço não é válido.</string>
+    <string name="error_blank">A página abriu vazia.</string>
+    <string name="error_renderer">O visualizador do Android travou. Toque em Tentar de novo.</string>
+    <string name="retry">Tentar de novo</string>
+    <string name="change_server">Trocar servidor</string>
+    <string name="default_server">http://192.168.0.11:5173</string>
+</resources>

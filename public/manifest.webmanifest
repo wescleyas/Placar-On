@@ -1,0 +1,23 @@
+{
+  "name": "Placar — jogos do dia",
+  "short_name": "Placar",
+  "description": "Jogos de futebol do dia por campeonato, com gols em vídeo, escalações, classificação e resultados.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#06080a",
+  "theme_color": "#070a0d",
+  "categories": ["sports", "news"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Jogos de hoje", "url": "/", "description": "Abrir a grade do dia" }
+  ]
+}

@@ -1,0 +1,35 @@
+# Placar em produção (Fly.io) — endereço fixo, servidor sempre no ar.
+# 1) fly launch --no-deploy --copy-config --name placar
+# 2) fly deploy
+# 3) fly certs add placar.exemplo.com   (opcional: domínio próprio)
+#
+# O endereço público é https://<app>.fly.dev e não muda: o app do celular
+# continua funcionando com o computador desligado.
+
+app = "placar"
+primary_region = "gru"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+  HOST = "0.0.0.0"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 40
+    hard_limit = 60
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1

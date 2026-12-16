@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070a0d" id="themeColor">
+  <title>Placar — jogos do dia</title>
+  <meta name="description" content="Jogos de futebol do dia, separados por campeonato, com gols em vídeo, escalações, classificação e avisos de gol.">
+  <link rel="preconnect" href="https://storage.lsmedia1.com" crossorigin>
+  <link rel="dns-prefetch" href="https://storage.lsmedia1.com">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0d'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%232ee6a8' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%232ee6a8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+<link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=19">
+</head>
+<body>
+  <a class="skip" href="#board">Pular para os jogos</a>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Placar, início">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="wordmark">PLACAR<em>.</em></span>
+    </a>
+
+    <div class="daybar">
+      <button class="daystep" id="prevDay" aria-label="Dia anterior">‹</button>
+      <div class="days" id="days" role="tablist" aria-label="Dias"></div>
+      <button class="daystep" id="nextDay" aria-label="Próximo dia">›</button>
+    </div>
+
+    <div class="tools">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="search" type="search" placeholder="Buscar time, liga" aria-label="Buscar time, competição ou jogo" autocomplete="off" spellcheck="false"
+               aria-controls="searchPanel" aria-expanded="false" role="combobox" aria-autocomplete="list">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </label>
+      <button class="refresh" id="refresh" title="Atualizar agora" aria-label="Atualizar agora">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0 -2.6 5.9"></path><path d="M20 5v6h-6"></path></svg>
+        <span id="refreshLabel">Atualizar</span>
+      </button>
+      <button class="install" id="installBtn" type="button" hidden title="Instalar no celular">Instalar app</button>
+      <button class="gear" id="settingsBtn" type="button" title="Ajustes" aria-label="Ajustes" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 3.5v2.2M12 18.3v2.2M4.6 7.5l1.9 1.1M17.5 15.4l1.9 1.1M4.6 16.5l1.9-1.1M17.5 8.6l1.9-1.1"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="searchpanel" id="searchPanel" role="listbox" aria-label="Resultados da busca" hidden></div>
+
+  <div class="subbar">
+    <div class="heading">
+      <h1 id="dayTitle">Hoje</h1>
+      <p id="dayMeta">Carregando jogos…</p>
+      <button class="live-jump" id="liveJump" type="button" hidden><i></i>Ver ao vivo agora</button>
+    </div>
+    <div class="chips" id="chips" role="toolbar" aria-label="Filtro de jogos">
+      <button class="chip pick" id="leagueFilterBtn" type="button" title="Escolher campeonatos da tela principal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"></path></svg>
+        Ligas <b id="leagueFilterCount">0</b>
+      </button>
+      <button class="chip chip-fav" id="chipFav" data-filter="fav" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19 10.7C19 15.6 12 20 12 20z"></path></svg>
+        Favoritos <b id="cFav">0</b>
+      </button>
+      <button class="chip is-active" data-filter="all">Todos <b id="cAll">0</b></button>
+      <button class="chip chip-live" data-filter="live"><i></i>Ao vivo <b id="cLive">0</b></button>
+      <button class="chip" data-filter="pre">Próximos <b id="cPre">0</b></button>
+      <button class="chip" data-filter="post">Encerrados <b id="cPost">0</b></button>
+    </div>
+  </div>
+
+  <div class="notice" id="notice" hidden></div>
+
+  <main class="layout" id="dayView">
+    <aside class="sidebar" id="sidebar" aria-label="Campeonatos"></aside>
+    <section class="board" id="board" aria-live="polite"></section>
+  </main>
+
+  <main class="leagueview" id="leagueView" aria-live="polite" hidden></main>
+
+  <main class="matchview" id="matchView" aria-live="polite" hidden></main>
+
+  <main class="liveview" id="liveView" aria-live="polite" hidden></main>
+
+  <main class="teamview" id="teamView" aria-live="polite" hidden></main>
+
+  <div class="cinema" id="cinema" role="dialog" aria-modal="true" aria-label="Vídeo dos gols" hidden></div>
+
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Ficha do jogador" hidden></div>
+
+  <footer class="foot">
+    <span>Horários no fuso <b id="tzLabel">local</b></span>
+    <span class="dot">·</span>
+    <span>Dados: LiveScore</span>
+    <span class="dot">·</span>
+    <span>Vídeos: YouTube</span>
+    <span class="dot">·</span>
+    <span id="updateLabel">—</span>
+  </footer>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <div class="sheet" id="leagueSheet" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="leagueSheetTitle">
+      <header class="sheet-head">
+        <h2 id="leagueSheetTitle">Campeonatos na tela principal</h2>
+        <button class="sheet-close" type="button" data-sheet-close aria-label="Fechar">×</button>
+      </header>
+      <p class="sheet-help">Marque só o que você quer ver. A escolha fica salva e pode ser mudada a qualquer momento.</p>
+      <div class="sheet-list" id="leagueOptions"></div>
+      <footer class="sheet-foot">
+        <div class="sheet-actions">
+          <button type="button" class="sheet-btn" id="leagueAll">Mostrar todas</button>
+          <button type="button" class="sheet-btn" id="leagueNone">Desmarcar todas</button>
+        </div>
+        <button type="button" class="sheet-btn primary" data-sheet-close>Pronto</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="sheet" id="settingsSheet" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <header class="sheet-head">
+        <h2 id="settingsTitle">Ajustes</h2>
+        <button class="sheet-close" type="button" data-sheet-close aria-label="Fechar">×</button>
+      </header>
+
+      <div class="settings">
+        <section class="set-block">
+          <h3>Tema</h3>
+          <div class="seg" id="themeSeg" role="radiogroup" aria-label="Tema">
+            <button type="button" role="radio" data-theme-opt="dark">Escuro</button>
+            <button type="button" role="radio" data-theme-opt="light">Claro</button>
+            <button type="button" role="radio" data-theme-opt="system">Sistema</button>
+          </div>
+        </section>
+
+        <section class="set-block">
+          <h3>Densidade</h3>
+          <div class="seg" id="densitySeg" role="radiogroup" aria-label="Densidade da lista">
+            <button type="button" role="radio" data-density-opt="comfortable">Confortável</button>
+            <button type="button" role="radio" data-density-opt="compact">Compacta</button>
+          </div>
+          <p class="sheet-help">Compacta mostra mais jogos por tela — útil em dias com centenas de partidas.</p>
+        </section>
+
+        <section class="set-block">
+          <h3>Avisos de gol</h3>
+          <p class="sheet-help">Uma notificação quando o placar dos seus favoritos mudar. Sem conta e sem cadastro; o aviso depende do servidor estar acordado.</p>
+          <button id="pushToggle" class="push-toggle" type="button">Ativar avisos</button>
+          <button id="pushTest" class="sheet-btn ghost small" type="button" hidden>Enviar aviso de teste</button>
+          <p class="push-state" id="pushState">Verificando…</p>
+        </section>
+
+        <section class="set-block">
+          <h3>Dados no aparelho</h3>
+          <p class="sheet-help">Favoritos, tema e a última leitura de cada dia ficam só neste aparelho. Nada é enviado para uma conta.</p>
+          <button id="clearLocal" class="sheet-btn ghost small" type="button">Limpar dados salvos</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <noscript><p class="noscript">Este app precisa de JavaScript para carregar os jogos.</p></noscript>
+  <script src="/app.js?v=19" type="module"></script>
+</body>
+</html>

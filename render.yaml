@@ -1,0 +1,36 @@
+# Placar no Render — endereço fixo (https://placar.onrender.com) e servidor
+# sempre no ar, sem depender do computador em casa.
+#
+# 1) Suba o projeto num repositório Git (já está em github.com/wescleyas/placar).
+# 2) Render > New > Blueprint > escolha o repositório (ele lê este arquivo).
+# 3) Depois do deploy, copie a URL e cole em Environment > PUBLIC_URL.
+# 4) Rode o build do APK apontando para ela:
+#      powershell -File android/build.ps1 -PublicUrl https://placar.onrender.com
+#
+# Plano "free" dorme após 15 min ociosos (a primeira abertura depois disso
+# espera ~1 min). O plano "starter" mantém o serviço acordado o tempo todo.
+
+services:
+  - type: web
+    name: placar
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    # free = dorme após 15 min sem acesso (primeira abertura depois disso demora
+    # ~1 min para acordar). Troque para "starter" para ficar sempre no ar.
+    plan: free
+    region: ohio
+    healthCheckPath: /api/ping
+    autoDeploy: true
+    envVars:
+      # O Render injeta PORT sozinho; o servidor escuta em 0.0.0.0.
+      - key: HOST
+        value: 0.0.0.0
+      # É ela que o app usa como primeira tentativa, em qualquer rede.
+      - key: PUBLIC_URL
+        value: https://placar-3q06.onrender.com
+      # Par VAPID fixo: sem isso o servidor geraria um par novo a cada deploy
+      # (disco efêmero) e todas as inscrições de push morreriam.
+      - key: VAPID_PUBLIC_KEY
+        value: BMRJBJlXMn6NYkOmo5XCT-eKRaVdJLgeJkA5c9oJduKGvVWHyPSnzGK_Ug7NiLxKQ4h7vn5081TLN-h3ye8dODE
+      - key: VAPID_PRIVATE_KEY
+        value: ChiHkSNVVdH1rMmJw-rqOn-91nXREFDYs7c80plC2mU

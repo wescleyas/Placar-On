@@ -1,0 +1,30 @@
+name: Keep-alive
+
+# O plano free do Render dorme depois de 15 minutos sem tráfego, e a primeira
+# abertura seguinte espera ~40s pelo boot. Um ping leve a cada 10 minutos
+# mantém o serviço acordado sem gastar o cache de placares.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: keepalive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Acordar o servidor
+        run: |
+          url="https://placar-3q06.onrender.com/api/ping"
+          for attempt in 1 2 3; do
+            code=$(curl -s -o /tmp/ping.json -w '%{http_code}' --max-time 60 "$url" || echo 000)
+            echo "tentativa $attempt -> HTTP $code"
+            cat /tmp/ping.json 2>/dev/null || true
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 20
+          done
+          exit 1

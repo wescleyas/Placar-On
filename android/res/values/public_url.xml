@@ -1,0 +1,5 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por android/build.ps1: endereÃ§o pÃºblico fixo do servidor. -->
+<resources>
+    <string name="default_public" translatable="false">https://placar-3q06.onrender.com</string>
+</resources>

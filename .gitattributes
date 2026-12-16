@@ -1,0 +1,5 @@
+# Repositório em LF: Dockerfile/Procfile/yaml precisam ser iguais no Linux do Render.
+* text=auto eol=lf
+*.png binary
+*.apk binary
+*.keystore binary
